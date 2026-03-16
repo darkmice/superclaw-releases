@@ -10,7 +10,7 @@ on:
       branch:
         description: 'SuperClaw branch to build'
         required: false
-        default: 'main'
+        default: 'feat/r20-tests-and-refactoring'
   push:
     tags:
       - 'v*'
@@ -20,6 +20,8 @@ env:
   # Private repo access token
   SUPERCLAW_REPO: darkmice/superclaw
   TALON_REPO: darkmice/talon-bin
+  # Default branch for tag-triggered builds
+  SUPERCLAW_BRANCH: feat/r20-tests-and-refactoring
 
 permissions:
   contents: write
@@ -62,7 +64,7 @@ jobs:
       # ── 2. Clone private SuperClaw source ──
       - name: Clone SuperClaw source
         run: |
-          git clone --depth 1 --branch ${{ github.event.inputs.branch || 'main' }} \
+          git clone --depth 1 --branch ${{ github.event.inputs.branch || env.SUPERCLAW_BRANCH }} \
             https://x-access-token:${{ secrets.SUPERCLAW_PAT }}@github.com/${{ env.SUPERCLAW_REPO }}.git \
             superclaw
         shell: bash
