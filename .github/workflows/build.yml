@@ -64,9 +64,15 @@ jobs:
       # ── 2. Clone private SuperClaw source ──
       - name: Clone SuperClaw source
         run: |
+          git config --global core.longpaths true
           git clone --depth 1 --branch ${{ github.event.inputs.branch || env.SUPERCLAW_BRANCH }} \
             https://x-access-token:${{ secrets.SUPERCLAW_PAT }}@github.com/${{ env.SUPERCLAW_REPO }}.git \
             superclaw
+        shell: bash
+
+      # ── 2b. Clean workspace artifacts (not needed for build) ──
+      - name: Clean workspace artifacts
+        run: rm -rf superclaw/desktop/.superclaw/workspace superclaw/brain
         shell: bash
 
       # ── 3. Setup Node.js ──
@@ -101,7 +107,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             libwebkit2gtk-4.1-dev \
-            libappindicator3-dev \
             librsvg2-dev \
             patchelf \
             libssl-dev \
