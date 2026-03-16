@@ -37,8 +37,8 @@ jobs:
             target: aarch64-apple-darwin
             os_name: macos-arm64
             bundle_ext: dmg
-          # ── macOS (Intel) ──
-          - platform: macos-13
+          # ── macOS (Intel, cross-compile on ARM64 runner) ──
+          - platform: macos-14
             target: x86_64-apple-darwin
             os_name: macos-x64
             bundle_ext: dmg
