@@ -141,7 +141,23 @@ jobs:
         working-directory: superclaw
         run: pnpm install --frozen-lockfile
 
-      # ── 12. Build Tauri app ──
+      # ── 12. Build agent-browser sidecar binary ──
+      - name: Build agent-browser sidecar
+        run: |
+          cargo install agent-browser --locked --target ${{ matrix.target }} --root ./agent-browser-out
+          mkdir -p superclaw/desktop/src-tauri/binaries
+          # Tauri expects: binaries/<name>-<target-triple>[.exe]
+          if [ "${{ matrix.platform }}" = "windows-latest" ]; then
+            cp ./agent-browser-out/bin/agent-browser.exe \
+               superclaw/desktop/src-tauri/binaries/agent-browser-${{ matrix.target }}.exe
+          else
+            cp ./agent-browser-out/bin/agent-browser \
+               superclaw/desktop/src-tauri/binaries/agent-browser-${{ matrix.target }}
+          fi
+          ls -la superclaw/desktop/src-tauri/binaries/
+        shell: bash
+
+      # ── 13. Build Tauri app ──
       - name: Build Tauri app
         working-directory: superclaw/desktop
         run: cargo tauri build --target ${{ matrix.target }}
